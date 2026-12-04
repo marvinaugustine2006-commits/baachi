@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Learning | Baachi Junior School</title>
+
+<style>
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fc;
+    color: #222;
+    overflow-x: hidden;
+}
+
+/* COLOURS */
+
+:root {
+    --navy: #071b3a;
+    --blue: #123f78;
+    --gold: #f5b82e;
+    --white: #ffffff;
+}
+
+/* NAVIGATION */
+
+header {
+    background: var(--navy);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+}
+
+.logo {
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--gold);
+}
+
+.menu-btn {
+    display: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 500px;
+    background:
+    linear-gradient(rgba(4,19,43,0.83),
+    rgba(4,19,43,0.85)),
+    url('images/learning.jpg');
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    color: white;
+}
+.hero {
+    background-image:
+        linear-gradient(
+            rgba(5, 20, 55, 0.55),
+            rgba(5, 20, 55, 0.65)
+        ),
+        url("pupils.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    color: white;
+    position: relative;
+}
+.hero-content {
+    max-width: 750px;
+    animation: slideUp 1.2s ease;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.4s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-5px);
+}
+
+/* INTRODUCTION */
+
+.intro {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 35px;
+    color: var(--navy);
+    margin-bottom: 18px;
+}
+
+.line {
+    width: 80px;
+    height: 5px;
+    background: var(--gold);
+    margin: 15px auto 30px;
+    border-radius: 10px;
+}
+
+.intro p {
+    max-width: 900px;
+    margin: auto;
+    line-height: 1.9;
+    color: #555;
+    font-size: 17px;
+}
+
+/* SUBJECTS */
+
+.subjects {
+    padding: 80px 8%;
+    background: white;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.subject-card {
+    background: #f4f7fc;
+    padding: 35px 25px;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 5px solid var(--gold);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    transition: 0.4s;
+}
+
+.subject-card:hover {
+    transform: translateY(-12px);
+    background: var(--navy);
+    color: white;
+}
+
+.subject-card .icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.subject-card h3 {
+    margin-bottom: 15px;
+    color: var(--blue);
+}
+
+.subject-card:hover h3 {
+    color: var(--gold);
+}
+
+.subject-card p {
+    line-height: 1.7;
+    color: #555;
+}
+
+.subject-card:hover p {
+    color: white;
+}
+
+/* TEACHING METHODS */
+
+.methods {
+    padding: 80px 8%;
+    background: var(--navy);
+    color: white;
+}
+
+.methods .section-title {
+    color: white;
+    text-align: center;
+}
+
+.methods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.method-card {
+    padding: 30px;
+    background: #102e58;
+    border-radius: 12px;
+    border-left: 5px solid var(--gold);
+    transition: 0.4s;
+}
+
+.method-card:hover {
+    transform: scale(1.04);
+    background: #194477;
+}
+
+.method-card h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.method-card p {
+    line-height: 1.8;
+}
+
+/* LEARNING ENVIRONMENT */
+
+.environment {
+    padding: 80px 8%;
+}
+
+.environment-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.environment-text {
+    flex: 1;
+    min-width: 280px;
+}
+
+.environment-text h2 {
+    color: var(--navy);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.environment-text p {
+    line-height: 1.9;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.environment-image {
+    flex: 1;
+    min-width: 280px;
+}
+
+.environment-image img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* ACHIEVEMENTS */
+
+.achievements {
+    background: var(--blue);
+    padding: 70px 8%;
+    color: white;
+    text-align: center;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.achievement h2 {
+    color: var(--gold);
+    font-size: 38px;
+}
+
+.achievement p {
+    margin-top: 10px;
+}
+
+/* ADMISSION */
+
+.admission {
+    padding: 85px 8%;
+    text-align: center;
+    background: #f4f7fc;
+}
+
+.admission h2 {
+    color: var(--navy);
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.admission p {
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 55px 8% 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 35px;
+}
+
+footer h3 {
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+footer p {
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 12px;
+}
+
+footer a:hover {
+    color: var(--gold);
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #456;
+    padding-top: 20px;
+    margin-top: 40px;
+}
+
+/* ANIMATIONS */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVENESS */
+
+@media(max-width: 768px) {
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        padding: 20px;
+    }
+
+    nav.show {
+        display: block;
+    }
+
+    nav a {
+        display: block;
+        margin: 18px 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">
+        BAACHI <span>JUNIOR SCHOOL</span>
+    </div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+
+        <a href="index.html">Home</a>
+
+        <a href="baachi_about_us.html">About Us</a>
+
+        <a href="learning.html" class="active">Learning</a>
+
+        <a href="schoollife.html">School Life</a>
+
+        <a href="admissions.html">Admissions</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Inspiring Young Minds,
+            <span>Building Bright Futures.</span>
+        </h1>
+
+        <p>
+            At Baachi Junior School, we believe every child
+            deserves quality education, meaningful guidance
+            and an opportunity to discover their full potential.
+            We create an environment where learning becomes
+            exciting, creative and rewarding.
+        </p>
+
+        <a href="#subjects" class="btn">
+            Explore Our Learning
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="intro reveal">
+
+    <h2 class="section-title">
+        Learning at Baachi Junior School
+    </h2>
+
+    <div class="line"></div>
+
+    <p>
+        Education is more than reading and writing.
+        It is about developing knowledge, confidence,
+        creativity and responsible behaviour.
+
+        At Baachi Junior School, we encourage learners
+        to explore new ideas, ask questions, participate
+        in activities and develop the skills they need
+        to succeed in their future lives.
+
+        Our learning approach focuses on academic excellence,
+        practical understanding and the development of
+        individual talents.
+    </p>
+
+</section>
+
+
+<!-- SUBJECTS -->
+
+<section class="subjects" id="subjects">
+
+    <h2 class="section-title" style="text-align:center;">
+        Our Learning Areas
+    </h2>
+
+    <div class="line"></div>
+
+    <div class="subject-grid">
+
+        <div class="subject-card reveal">
+
+            <div class="icon">📖</div>
+
+            <h3>English Language</h3>
+
+            <p>
+                Developing communication, reading,
+                writing, grammar and speaking skills.
+            </p>
+
+        </div>
+
+
+        <div class="subject-card reveal">
+
+            <div class="icon">🔢</div>
+
+            <h3>Mathematics</h3>
+
+            <p>
+                Building numerical understanding,
+                logical thinking and problem-solving skills.
+            </p>
+
+        </div>
+
+
+        <div class="subject-card reveal">
+
+            <div class="icon">🔬</div>
+
+            <h3>Science</h3>
+
+            <p>
+                Encouraging curiosity and understanding
+                of the natural and scientific world.
+            </p>
+
+        </div>
+
+
+        <div class="subject-card reveal">
+
+            <div class="icon">🌍</div>
+
+            <h3>Social Studies</h3>
+
+            <p>
+                Helping learners understand society,
+                culture, history and their environment.
+            </p>
+
+        </div>
+
+
+        <div class="subject-card reveal">
+
+            <div class="icon">💻</div>
+
+            <h3>ICT</h3>
+
+            <p>
+                Introducing learners to computers,
+                digital literacy and modern technology.
+            </p>
+
+        </div>
+
+
+        <div class="subject-card reveal">
+
+            <div class="icon">🎨</div>
+
+            <h3>Creative Arts</h3>
+
+            <p>
+                Promoting imagination, creativity,
+                drawing, music and artistic talents.
+            </p>
+
+        </div>
+
+
+        <div class="subject-card reveal">
+
+            <div class="icon">⚽</div>
+
+            <h3>Physical Education</h3>
+
+            <p>
+                Encouraging fitness, teamwork,
+                discipline and healthy lifestyles.
+            </p>
+
+        </div>
+
+
+        <div class="subject-card reveal">
+
+            <div class="icon">🤝</div>
+
+            <h3>Religious Education</h3>
+
+            <p>
+                Promoting moral values, respect,
+                responsibility and good character.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TEACHING METHODS -->
+
+<section class="methods">
+
+    <h2 class="section-title">
+        Our Teaching Approach
+    </h2>
+
+    <div class="line"></div>
+
+    <div class="methods-grid">
+
+        <div class="method-card reveal">
+
+            <h3>Interactive Learning</h3>
+
+            <p>
+                We encourage learners to participate
+                actively in classroom discussions,
+                group activities and educational exercises.
+            </p>
+
+        </div>
+
+
+        <div class="method-card reveal">
+
+            <h3>Practical Learning</h3>
+
+            <p>
+                Learners are encouraged to connect
+                classroom knowledge with real-life
+                experiences and practical activities.
+            </p>
+
+        </div>
+
+
+        <div class="method-card reveal">
+
+            <h3>Individual Attention</h3>
+
+            <p>
+                We recognise that every learner is
+                different and encourage teaching
+                approaches that support individual progress.
+            </p>
+
+        </div>
+
+
+        <div class="method-card reveal">
+
+            <h3>Creative Thinking</h3>
+
+            <p>
+                We motivate children to think independently,
+                discover solutions and develop their
+                creative abilities.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LEARNING ENVIRONMENT -->
+
+<section class="environment">
+
+    <div class="environment-container">
+
+        <div class="environment-text reveal">
+
+            <h2>
+                A Supportive Learning Environment
+            </h2>
+
+            <p>
+                We believe children learn best in an
+                environment where they feel safe,
+                respected, encouraged and appreciated.
+            </p>
+
+            <p>
+                Our learning philosophy promotes discipline,
+                teamwork, confidence and respect among
+                learners and teachers.
+            </p>
+
+            <p>
+                We aim to make every school day an
+                opportunity for discovery, personal growth
+                and academic improvement.
+            </p>
+
+            <a href="about.html" class="btn">
+                Discover Our School
+            </a>
+
+        </div>
+
+
+        <div class="environment-image reveal">
+
+            <img
+                src="school team.jpeg"
+                alt="Students learning in a classroom"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ACHIEVEMENTS -->
+
+<section class="achievements">
+
+    <h2 class="section-title" style="color:white;">
+        Our Educational Commitment
+    </h2>
+
+    <div class="line"></div>
+
+    <div class="achievement-grid">
+
+        <div class="achievement">
+            <h2>01</h2>
+            <p>Quality Education</p>
+        </div>
+
+        <div class="achievement">
+            <h2>02</h2>
+            <p>Personal Development</p>
+        </div>
+
+        <div class="achievement">
+            <h2>03</h2>
+            <p>Creative Learning</p>
+        </div>
+
+        <div class="achievement">
+            <h2>04</h2>
+            <p>Academic Excellence</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ADMISSIONS -->
+
+<section class="admission reveal">
+
+    <h2>
+        Give Your Child a Bright Future
+    </h2>
+
+    <p>
+        Education is the foundation of success.
+        Join Baachi Junior School and give your child
+        an opportunity to learn, grow and achieve
+        their dreams.
+    </p>
+
+    <a href="admissions.html" class="btn">
+        Apply for Admission
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <h3>BAACHI JUNIOR SCHOOL</h3>
+
+            <p>
+                Inspiring young minds and building
+                a brighter future through quality education.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About Us</a>
+
+            <a href="learning.html">Learning</a>
+
+            <a href="school-life.html">School Life</a>
+
+            <a href="admissions.html">Admissions</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>Learning Areas</h3>
+
+            <a href="#subjects">Mathematics</a>
+
+            <a href="#subjects">English</a>
+
+            <a href="#subjects">Science</a>
+
+            <a href="#subjects">ICT</a>
+
+            <a href="#subjects">Creative Arts</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>Contact Us</h3>
+
+            <p>📍 School Location</p>
+
+            <p>📞 School Telephone</p>
+
+            <p>✉ School Email</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        <p>
+            &copy; 2026 Baachi Junior School.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Designed for Excellence in Education.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE NAVIGATION
+
+function toggleMenu() {
+
+    document.getElementById("navbar")
+    .classList.toggle("show");
+
+}
+
+
+// SCROLL ANIMATION
+
+const reveals = document.querySelectorAll(".reveal");
+
+function revealElements() {
+
+    reveals.forEach(element => {
+
+        const windowHeight =
+        window.innerHeight;
+
+        const elementTop =
+        element.getBoundingClientRect().top;
+
+        if (elementTop < windowHeight - 100) {
+
+            element.classList.add("show");
+
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll", revealElements);
+
+window.addEventListener("load", revealElements);
+
+
+// CLOSE MOBILE MENU AFTER CLICKING
+
+document.querySelectorAll("#navbar a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document.getElementById("navbar")
+        .classList.remove("show");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

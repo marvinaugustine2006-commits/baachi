@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>School Life | Baachi Junior School</title>
+
+<style>
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #263449;
+    background: #f5f8ff;
+    line-height: 1.7;
+}
+
+:root {
+    --blue: #063b82;
+    --darkblue: #062657;
+    --lightblue: #eaf3ff;
+    --gold: #ffbd35;
+    --white: #ffffff;
+}
+
+/* TOP BAR */
+
+.topbar {
+    background: var(--darkblue);
+    color: white;
+    padding: 10px 6%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+/* NAVIGATION */
+
+header {
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1250px;
+    margin: auto;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.brand h2 {
+    color: var(--blue);
+    font-size: 19px;
+}
+
+.brand p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--darkblue);
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: #e6a400;
+}
+
+.menu-btn {
+    display: none;
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 530px;
+    background:
+    linear-gradient(rgba(3,30,75,0.78),
+    rgba(3,30,75,0.75)),
+    url("pupils.png");
+
+    background-position: center;
+    background-size: cover;
+
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 750px;
+    animation: appear 1.2s ease;
+}
+
+.hero-content span {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero h1 strong {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--gold);
+    color: var(--darkblue);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* SECTION GENERAL */
+
+section {
+    padding: 75px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: #e5a000;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    color: var(--darkblue);
+    font-size: 35px;
+    margin: 10px 0;
+}
+
+.section-title p {
+    max-width: 650px;
+    margin: auto;
+    color: #68768a;
+}
+
+/* INTRODUCTION */
+
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.intro img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.intro-text h2 {
+    color: var(--blue);
+    font-size: 33px;
+    margin-bottom: 20px;
+}
+
+.intro-text p {
+    margin-bottom: 15px;
+    color: #637086;
+}
+
+/* ACTIVITIES */
+
+.activities {
+    background: var(--lightblue);
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.activity-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    transition: 0.4s;
+}
+
+.activity-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+
+.activity-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.activity-content {
+    padding: 25px;
+}
+
+.activity-content h3 {
+    color: var(--blue);
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.activity-content p {
+    color: #68768a;
+    font-size: 14px;
+}
+
+/* SCHOOL VALUES */
+
+.values {
+    background: var(--blue);
+    color: white;
+    text-align: center;
+}
+
+.values .section-title h2 {
+    color: white;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.value-box {
+    padding: 30px 15px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.value-box:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-5px);
+}
+
+.value-box .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.value-box h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+/* SCHOOL GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+/* ADMISSIONS */
+
+.admission {
+    background:
+    linear-gradient(rgba(4,35,85,0.88),
+    rgba(4,35,85,0.88)),
+    url("school team.jpeg");
+
+    background-size: cover;
+    background-position: center;
+
+    text-align: center;
+    color: white;
+}
+
+.admission h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.admission p {
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #031a3b;
+    color: white;
+    padding: 55px 7% 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+footer h3 {
+    color: var(--gold);
+    margin-bottom: 18px;
+}
+
+footer p,
+footer a {
+    color: #d0d9e8;
+    font-size: 14px;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 9px;
+}
+
+footer a:hover {
+    color: var(--gold);
+}
+
+.copyright {
+    border-top: 1px solid #345070;
+    text-align: center;
+    padding-top: 20px;
+    font-size: 13px;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 850px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+
+    .topbar {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+    }
+
+    .brand h2 {
+        font-size: 15px;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 50px 7%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .activity-grid,
+    .values-grid,
+    .gallery,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+    <span>✦ BAACHI JUNIOR SCHOOL — A place to learn, grow and shine.</span>
+    <span>Admissions enquiries: Contact the school</span>
+</div>
+
+<!-- NAVIGATION -->
+
+<header>
+
+<div class="navbar">
+
+    <div class="brand">
+        <img src="logo.jpeg" alt="Baachi School Logo">
+
+        <div>
+            <h2>BAACHI JUNIOR SCHOOL</h2>
+            <p>A MIND IS A TERRIBLE THING TO WASTE</p>
+        </div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+
+        <li><a href="Index.html">Home</a></li>
+
+        <li><a href="baachi_about_us.html">About Us</a></li>
+
+        <li><a href="learning.html">Learning</a></li>
+
+        <li><a href="schoollife.html" class="active">School Life</a></li>
+
+    </ul>
+
+</div>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span>DISCOVER THE BAACHI EXPERIENCE</span>
+
+        <h1>
+            Beyond The Classroom,
+            <strong>Life Begins Here.</strong>
+        </h1>
+
+        <p>
+            At Baachi Junior School, every day is an opportunity
+            to discover talents, build friendships, develop confidence
+            and create beautiful memories.
+        </p>
+
+        <a href="#activities" class="btn">
+            Explore School Life →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section>
+
+<div class="intro">
+
+    <div>
+        <img src="pupils.png" alt="Baachi Junior School Pupils">
+    </div>
+
+    <div class="intro-text">
+
+        <h2>Growing Together, Learning Together</h2>
+
+        <p>
+            School life at Baachi Junior School is about more than
+            academic excellence. We believe that every child deserves
+            an environment where they can explore, participate,
+            express themselves and develop their abilities.
+        </p>
+
+        <p>
+            Through classroom activities, sports, creative arts,
+            teamwork and social interaction, we encourage our pupils
+            to become confident, responsible and hardworking individuals.
+        </p>
+
+        <p>
+            We strive to create a welcoming environment where
+            every learner feels valued, supported and inspired.
+        </p>
+
+        <a href="learning.html" class="btn">Explore Learning →</a>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ACTIVITIES -->
+
+<section class="activities" id="activities">
+
+<div class="section-title">
+
+    <span>OUR SCHOOL EXPERIENCE</span>
+
+    <h2>Life at Baachi Junior School</h2>
+
+    <p>
+        Discover the activities that make learning enjoyable,
+        meaningful and exciting for our pupils.
+    </p>
+
+</div>
+
+<div class="activity-grid">
+
+    <div class="activity-card">
+
+        <img src="pupils.png" alt="Academic Activities">
+
+        <div class="activity-content">
+
+            <h3>📚 Academic Excellence</h3>
+
+            <p>
+                We encourage curiosity, creativity and a love
+                for learning through classroom participation,
+                reading and educational activities.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="activity-card">
+
+        <img src="school team.jpeg" alt="Sports Activities">
+
+        <div class="activity-content">
+
+            <h3>⚽ Sports and Games</h3>
+
+            <p>
+                Sports and physical activities help our pupils
+                develop teamwork, discipline, confidence
+                and healthy habits.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="activity-card">
+
+        <img src="pupils.png" alt="Creative Arts">
+
+        <div class="activity-content">
+
+            <h3>🎨 Creative Arts</h3>
+
+            <p>
+                We encourage children to express their talents
+                through creative activities, drawing, music
+                and other forms of artistic expression.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="activity-card">
+
+        <img src="school team.jpeg" alt="Teamwork">
+
+        <div class="activity-content">
+
+            <h3>🤝 Teamwork and Friendship</h3>
+
+            <p>
+                Our school environment encourages friendship,
+                cooperation, respect and positive relationships
+                among pupils.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="activity-card">
+
+        <img src="pupils.png" alt="School Events">
+
+        <div class="activity-content">
+
+            <h3>🎉 School Events</h3>
+
+            <p>
+                Special school activities provide opportunities
+                for pupils to participate, celebrate achievements
+                and build lasting memories.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="activity-card">
+
+        <img src="school team.jpeg" alt="Leadership">
+
+        <div class="activity-content">
+
+            <h3>🌟 Leadership Development</h3>
+
+            <p>
+                We inspire pupils to take responsibility,
+                develop confidence and demonstrate positive
+                leadership in their daily activities.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- SCHOOL VALUES -->
+
+<section class="values">
+
+<div class="section-title">
+
+    <span>WHAT MAKES US SPECIAL</span>
+
+    <h2>Our School Values</h2>
+
+    <p>
+        The principles that guide our school community
+        and shape the experiences of our pupils.
+    </p>
+
+</div>
+
+<div class="values-grid">
+
+    <div class="value-box">
+        <div class="icon">🎓</div>
+        <h3>Excellence</h3>
+        <p>Encouraging every learner to achieve their best.</p>
+    </div>
+
+    <div class="value-box">
+        <div class="icon">❤️</div>
+        <h3>Respect</h3>
+        <p>Promoting kindness, understanding and responsibility.</p>
+    </div>
+
+    <div class="value-box">
+        <div class="icon">🤝</div>
+        <h3>Unity</h3>
+        <p>Building strong relationships and teamwork.</p>
+    </div>
+
+    <div class="value-box">
+        <div class="icon">🌟</div>
+        <h3>Confidence</h3>
+        <p>Helping children discover and develop their abilities.</p>
+    </div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<div class="section-title">
+
+    <span>MEMORIES AND EXPERIENCES</span>
+
+    <h2>Our School Gallery</h2>
+
+    <p>
+        A glimpse into the learning environment and
+        experiences of Baachi Junior School.
+    </p>
+
+</div>
+
+<div class="gallery">
+
+    <img src="pupils.png" alt="School pupils">
+
+    <img src="school team.jpeg" alt="School community">
+
+    <img src="pupils.png" alt="School activities">
+
+</div>
+
+</section>
+
+<!-- ADMISSIONS -->
+
+<section class="admission">
+
+    <h2>Give Your Child a Bright Future</h2>
+
+    <p>
+        Join the Baachi Junior School family and become
+        part of an environment where young minds grow
+        and great futures begin.
+    </p>
+
+    <a href="Index.html" class="btn">
+        Explore Our School →
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-grid">
+
+    <div>
+
+        <h3>BAACHI JUNIOR SCHOOL</h3>
+
+        <p>
+            A place to learn, grow and shine.
+            We believe in developing young minds
+            for a brighter future.
+        </p>
+
+    </div>
+
+    <div>
+
+        <h3>QUICK LINKS</h3>
+
+        <a href="Index.html">Home</a>
+
+        <a href="baachi_about_us.html">About Us</a>
+
+        <a href="learning.html">Learning</a>
+
+        <a href="school_life.html">School Life</a>
+
+    </div>
+
+    <div>
+
+        <h3>CONTACT INFORMATION</h3>
+
+        <p>Admissions enquiries</p>
+
+        <p>Contact Baachi Junior School</p>
+
+        <p>We welcome parents and guardians.</p>
+
+    </div>
+
+</div>
+
+<div class="copyright">
+
+    © 2026 Baachi Junior School.
+    All Rights Reserved.
+
+</div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+
+    const menu = document.getElementById("navLinks");
+
+    menu.classList.toggle("show");
+
+}
+
+// Close mobile menu after clicking a link
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document.getElementById("navLinks")
+        .classList.remove("show");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
